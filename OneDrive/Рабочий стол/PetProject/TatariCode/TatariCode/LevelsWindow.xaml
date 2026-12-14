@@ -1,0 +1,65 @@
+﻿<Window x:Class="TatariCode.LevelsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Прохождение локаций" Height="700" Width="1000"
+        Icon="logotip.png"
+        Background="#1E1E1E" WindowStartupLocation="CenterScreen">
+
+    <Grid Margin="15">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <!-- Верхняя панель -->
+            <RowDefinition Height="*"/>
+            <!-- Сетка -->
+            <RowDefinition Height="Auto"/>
+            <!-- Кнопки снизу -->
+        </Grid.RowDefinitions>
+
+        <!-- Верхняя панель: Название локации и счетчик -->
+        <Grid Grid.Row="0" Margin="0,0,0,15">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+
+            <Button Grid.Column="0" Content="← Назад" Click="BackButton_Click" Background="#333333" Foreground="#A3E4D7" Padding="10,5"/>
+
+            <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
+                <TextBlock Text="Локация:" Foreground="White" FontSize="18" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                <TextBox x:Name="LocationNameTextBox" Width="200" Background="#2D2D2D" Foreground="White" FontSize="16" Text="1-1"/>
+            </StackPanel>
+
+            <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                <TextBlock Text="Выбрано татапов:" Foreground="White" FontSize="16" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                <TextBlock x:Name="CountTextBlock" Text="0 / 15" Foreground="#A3E4D7" FontSize="16" FontWeight="Bold"/>
+            </StackPanel>
+        </Grid>
+
+        <!-- Сетка 5x5 -->
+        <ItemsControl Grid.Row="1" x:Name="GridItemsControl">
+            <ItemsControl.ItemsPanel>
+                <ItemsPanelTemplate>
+                    <UniformGrid Rows="5" Columns="5" />
+                </ItemsPanelTemplate>
+            </ItemsControl.ItemsPanel>
+            <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                    <Border Background="#2D2D2D" BorderBrush="#A3E4D7" BorderThickness="1" Margin="2" MouseLeftButtonDown="Cell_Click">
+                        <!-- Если татап выбран, показываем картинку и имя -->
+                        <Grid>
+                            <Image Source="{Binding ImageSource}" Stretch="Uniform" Margin="5"/>
+                            <TextBlock Text="{Binding TatariName}" Foreground="White" VerticalAlignment="Bottom" HorizontalAlignment="Center" Background="#99000000" Width="60" TextAlignment="Center" FontSize="10"/>
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </ItemsControl.ItemTemplate>
+        </ItemsControl>
+
+        <!-- Кнопки внизу -->
+        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,15,0,0">
+            <Button Content="💾 Сохранить в JSON" Click="Save_Click" Background="#4A90E2" Foreground="White" Padding="15,10" FontSize="16" Margin="0,0,10,0"/>
+            <Button Content="📂 Загрузить из JSON" Click="Load_Click" Background="#333333" Foreground="White" Padding="15,10" FontSize="16"/>
+        </StackPanel>
+    </Grid>
+</Window>

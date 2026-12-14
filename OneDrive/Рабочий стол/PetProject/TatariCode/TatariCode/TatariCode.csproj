@@ -1,0 +1,863 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{86330EA2-AC20-4AAB-A89E-60E1E6BB5674}</ProjectGuid>
+    <OutputType>WinExe</OutputType>
+    <RootNamespace>TatariCode</RootNamespace>
+    <AssemblyName>TatariCode</AssemblyName>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <ProjectTypeGuids>{60dc8134-eba5-43b8-bcc9-bb4bc16c2548};{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}</ProjectTypeGuids>
+    <WarningLevel>4</WarningLevel>
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+    <Deterministic>true</Deterministic>
+    <NuGetPackageImportStamp>
+    </NuGetPackageImportStamp>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Microsoft.Bcl.AsyncInterfaces, Version=10.0.0.3, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Bcl.AsyncInterfaces.10.0.3\lib\net462\Microsoft.Bcl.AsyncInterfaces.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Bcl.Cryptography, Version=8.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Bcl.Cryptography.8.0.0\lib\net462\Microsoft.Bcl.Cryptography.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Bcl.TimeProvider, Version=8.0.0.1, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Bcl.TimeProvider.8.0.1\lib\net462\Microsoft.Bcl.TimeProvider.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Data.SqlClient, Version=7.0.0.0, Culture=neutral, PublicKeyToken=23ec7fc2d6eaa4a5, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Data.SqlClient.7.1.2\lib\net462\Microsoft.Data.SqlClient.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Data.SqlClient.Extensions.Abstractions, Version=7.0.0.0, Culture=neutral, PublicKeyToken=23ec7fc2d6eaa4a5, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Data.SqlClient.Extensions.Abstractions.7.1.2\lib\netstandard2.0\Microsoft.Data.SqlClient.Extensions.Abstractions.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Data.SqlClient.Internal.Logging, Version=7.0.0.0, Culture=neutral, PublicKeyToken=23ec7fc2d6eaa4a5, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Data.SqlClient.Internal.Logging.7.1.2\lib\netstandard2.0\Microsoft.Data.SqlClient.Internal.Logging.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.Caching.Abstractions, Version=8.0.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Extensions.Caching.Abstractions.8.0.0\lib\net462\Microsoft.Extensions.Caching.Abstractions.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.Caching.Memory, Version=8.0.0.1, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Extensions.Caching.Memory.8.0.1\lib\net462\Microsoft.Extensions.Caching.Memory.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.DependencyInjection.Abstractions, Version=8.0.0.2, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Extensions.DependencyInjection.Abstractions.8.0.2\lib\net462\Microsoft.Extensions.DependencyInjection.Abstractions.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.Logging.Abstractions, Version=8.0.0.2, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Extensions.Logging.Abstractions.8.0.2\lib\net462\Microsoft.Extensions.Logging.Abstractions.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.Options, Version=8.0.0.2, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Extensions.Options.8.0.2\lib\net462\Microsoft.Extensions.Options.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.Primitives, Version=8.0.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Extensions.Primitives.8.0.0\lib\net462\Microsoft.Extensions.Primitives.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.IdentityModel.Abstractions, Version=8.16.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.IdentityModel.Abstractions.8.16.0\lib\net472\Microsoft.IdentityModel.Abstractions.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.IdentityModel.JsonWebTokens, Version=8.16.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.IdentityModel.JsonWebTokens.8.16.0\lib\net472\Microsoft.IdentityModel.JsonWebTokens.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.IdentityModel.Logging, Version=8.16.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.IdentityModel.Logging.8.16.0\lib\net472\Microsoft.IdentityModel.Logging.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.IdentityModel.Protocols, Version=8.16.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.IdentityModel.Protocols.8.16.0\lib\net472\Microsoft.IdentityModel.Protocols.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.IdentityModel.Protocols.OpenIdConnect, Version=8.16.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.IdentityModel.Protocols.OpenIdConnect.8.16.0\lib\net472\Microsoft.IdentityModel.Protocols.OpenIdConnect.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.IdentityModel.Tokens, Version=8.16.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.IdentityModel.Tokens.8.16.0\lib\net472\Microsoft.IdentityModel.Tokens.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Buffers, Version=4.0.5.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Buffers.4.6.1\lib\net462\System.Buffers.dll</HintPath>
+    </Reference>
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Data.Common, Version=4.1.1.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Data.Common.4.3.0\lib\net451\System.Data.Common.dll</HintPath>
+      <Private>True</Private>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Diagnostics.DiagnosticSource, Version=10.0.0.3, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Diagnostics.DiagnosticSource.10.0.3\lib\net462\System.Diagnostics.DiagnosticSource.dll</HintPath>
+    </Reference>
+    <Reference Include="System.IdentityModel.Tokens.Jwt, Version=8.16.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.IdentityModel.Tokens.Jwt.8.16.0\lib\net472\System.IdentityModel.Tokens.Jwt.dll</HintPath>
+    </Reference>
+    <Reference Include="System.IO.Pipelines, Version=10.0.0.3, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.IO.Pipelines.10.0.3\lib\net462\System.IO.Pipelines.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Memory, Version=4.0.5.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Memory.4.6.3\lib\net462\System.Memory.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Numerics" />
+    <Reference Include="System.Numerics.Vectors, Version=4.1.6.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Numerics.Vectors.4.6.1\lib\net462\System.Numerics.Vectors.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Runtime.CompilerServices.Unsafe, Version=6.0.3.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Runtime.CompilerServices.Unsafe.6.1.2\lib\net462\System.Runtime.CompilerServices.Unsafe.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Runtime.InteropServices.RuntimeInformation, Version=4.0.1.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Runtime.InteropServices.RuntimeInformation.4.3.0\lib\net45\System.Runtime.InteropServices.RuntimeInformation.dll</HintPath>
+      <Private>True</Private>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Security" />
+    <Reference Include="System.Security.Cryptography.Pkcs, Version=8.0.0.2, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Security.Cryptography.Pkcs.8.0.2\lib\net462\System.Security.Cryptography.Pkcs.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Text.Encodings.Web, Version=10.0.0.3, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Text.Encodings.Web.10.0.3\lib\net462\System.Text.Encodings.Web.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Text.Json, Version=10.0.0.3, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Text.Json.10.0.3\lib\net462\System.Text.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Threading.Channels, Version=10.0.0.3, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Threading.Channels.10.0.3\lib\net462\System.Threading.Channels.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Threading.RateLimiting, Version=8.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Threading.RateLimiting.8.0.0\lib\net462\System.Threading.RateLimiting.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Threading.Tasks.Extensions, Version=4.2.4.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Threading.Tasks.Extensions.4.6.3\lib\net462\System.Threading.Tasks.Extensions.dll</HintPath>
+    </Reference>
+    <Reference Include="System.ValueTuple" />
+    <Reference Include="System.Xml" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Xaml">
+      <RequiredTargetFramework>4.0</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="WindowsBase" />
+    <Reference Include="PresentationCore" />
+    <Reference Include="PresentationFramework" />
+  </ItemGroup>
+  <ItemGroup>
+    <ApplicationDefinition Include="App.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </ApplicationDefinition>
+    <Compile Include="CellData.cs" />
+    <Compile Include="LevelsWindow.xaml.cs">
+      <DependentUpon>LevelsWindow.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="TatariModel.cs" />
+    <Compile Include="TatariSelectionWindow.xaml.cs">
+      <DependentUpon>TatariSelectionWindow.xaml</DependentUpon>
+    </Compile>
+    <Page Include="AlbumWindow.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="CalculatorWindow.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="DatabaseWindow.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="LevelsWindow.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="MainWindow.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Compile Include="AlbumWindow.xaml.cs">
+      <DependentUpon>AlbumWindow.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="App.xaml.cs">
+      <DependentUpon>App.xaml</DependentUpon>
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="CalculatorWindow.xaml.cs">
+      <DependentUpon>CalculatorWindow.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="CardModel.cs" />
+    <Compile Include="CollectionModel.cs" />
+    <Compile Include="DatabaseWindow.xaml.cs">
+      <DependentUpon>DatabaseWindow.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="MainWindow.xaml.cs">
+      <DependentUpon>MainWindow.xaml</DependentUpon>
+      <SubType>Code</SubType>
+    </Compile>
+    <Page Include="TatariSelectionWindow.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Properties\AssemblyInfo.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <None Include="packages.config" />
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+    <None Include="ЛР8.docx" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="App.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="TatariCollectionPicture\Grunya_albom.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="TatariCollectionPicture\Aikidenok_albom.png" />
+    <Resource Include="TatariCollectionPicture\Bogomolyalya_albom.png" />
+    <Resource Include="TatariCollectionPicture\Caplyanka_albom.png" />
+    <Resource Include="TatariCollectionPicture\Igrunka_albom.png" />
+    <Resource Include="TatariCollectionPicture\Kolcehvost_albom.png" />
+    <Resource Include="TatariCollectionPicture\Kostulka_albom.png" />
+    <Resource Include="TatariCollectionPicture\Momopotam_albom.png" />
+    <Resource Include="TatariCollectionPicture\Pirobey_albom.png" />
+    <Resource Include="TatariCollectionPicture\Plamyav_albom.png" />
+    <Resource Include="TatariCollectionPicture\Shokal_albom.png" />
+    <Resource Include="TatariCollectionPicture\Stykvostic_albom.png" />
+    <Resource Include="TatariCollectionPicture\Tresokot_albom.png" />
+    <Resource Include="TatariCollectionPicture\Veselapa_albom.png" />
+    <Resource Include="TatariCollectionPicture\Vspish_albom.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Tatari_evo\RockTatari\Phantothief_T4.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Elements\Fire_element.png" />
+    <Resource Include="Elements\Grass_element.png" />
+    <Resource Include="Elements\Light_element.png" />
+    <Resource Include="Elements\Rock_element.png" />
+    <Resource Include="Elements\Water_element.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Tatari_evo\WaterTatari\Dagondeep_T4.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Tatari_evo\WaterTatari\Dazopus_T2.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Tatari_evo\WaterTatari\Dewgrub_T1.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Tatari_evo\WaterTatari\Dolphie_t1.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Tatari_evo\WaterTatari\Droppit_T1.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Tatari_evo\WaterTatari\Dumbopus_T1.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Tatari_evo\WaterTatari\Fishopus_T3.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Tatari_evo\WaterTatari\Frostique_T3.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Tatari_evo\WaterTatari\Frostluna_T4.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Tatari_evo\WaterTatari\Frostnip_T1.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Tatari_evo\WaterTatari\Frostpaw_T2.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Tatari_evo\WaterTatari\Glideflip_T4.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Tatari_evo\WaterTatari\haplvsia_T4.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Tatari_evo\WaterTatari\Hychroma_T4.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Tatari_evo\WaterTatari\Irisia_T4.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Tatari_evo\WaterTatari\Lordopus_T4.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Tatari_evo\WaterTatari\Lullely_T1.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Tatari_evo\WaterTatari\Maskfry_T1.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Tatari_evo\WaterTatari\Morghanessa_T4.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Tatari_evo\WaterTatari\Ninjaguana_T3.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Tatari_evo\WaterTatari\Ospisces_T2.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Tatari_evo\WaterTatari\Ripplewing_T2.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Tatari_evo\WaterTatari\Sealing_T1.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Tatari_evo\WaterTatari\Sealoon_T2.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Tatari_evo\WaterTatari\Sealord_T4.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Tatari_evo\WaterTatari\Seaswirl_T3.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Tatari_evo\WaterTatari\Skinklet_T1.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Tatari_evo\WaterTatari\Skinkoon_T1.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Tatari_evo\WaterTatari\Snowcub_T1.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Tatari_evo\WaterTatari\Somnrayna_T4.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Tatari_evo\WaterTatari\Souverelle_T3.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Tatari_evo\WaterTatari\Stoodbeak_T3.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Tatari_evo\WaterTatari\Swaystroll_T2.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Tatari_evo\WaterTatari\Tideon_T3.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Tatari_evo\WaterTatari\Waddledo_T1.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Tatari_evo\WaterTatari\Waveflutter_T3.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Tatari_evo\WaterTatari\Yawnelly_T2.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Tatari_evo\FireTatari\Ashlarva_T1.png" />
+    <Resource Include="Tatari_evo\FireTatari\Azurion_T3.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Tatari_evo\FireTatari\Blastniff_T4.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Tatari_evo\FireTatari\Blueflick_T1.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Tatari_evo\FireTatari\Blowfin_T1.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Tatari_evo\FireTatari\Charflutter_T3.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Tatari_evo\FireTatari\Chefugu_T3.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Tatari_evo\FireTatari\Chrysolaria_T4.png" />
+    <Resource Include="Tatari_evo\FireTatari\Cinderclaw_T4.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Tatari_evo\FireTatari\Deluroo_T3.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Tatari_evo\FireTatari\Firecoil_T2.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Tatari_evo\FireTatari\Flametail_T2.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Tatari_evo\FireTatari\Flarevix_T3.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Tatari_evo\FireTatari\Fumekit_T1.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Tatari_evo\FireTatari\Grillhog_T2.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Tatari_evo\FireTatari\Hellhound_T3.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Tatari_evo\FireTatari\Hothog_T3.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Tatari_evo\FireTatari\Ignisnap_T2.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Tatari_evo\FireTatari\Ignitoad_T4.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Tatari_evo\FireTatari\Kitjitsu_T2.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Tatari_evo\FireTatari\Lickflicker_T3.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Tatari_evo\FireTatari\Magmusk_T3.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Tatari_evo\FireTatari\Nekoflare_T2.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Tatari_evo\FireTatari\Newflamander_T4.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Tatari_evo\FireTatari\Phantifox_T4.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Tatari_evo\FireTatari\Poakie_T1.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Tatari_evo\FireTatari\Puffbelly_T2.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Tatari_evo\FireTatari\Pyroclobster_T3.png" />
+    <Resource Include="Tatari_evo\FireTatari\Pyrodaemon_T4.png" />
+    <Resource Include="Tatari_evo\FireTatari\Pyrohound_T2.png" />
+    <Resource Include="Tatari_evo\FireTatari\Pyromaki_T4.png" />
+    <Resource Include="Tatari_evo\FireTatari\Pyroprawn_T2.png" />
+    <Resource Include="Tatari_evo\FireTatari\Pyropup_T1.png" />
+    <Resource Include="Tatari_evo\FireTatari\Pyroviathan_T4.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Tatari_evo\FireTatari\Rocker_T2.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Tatari_evo\FireTatari\Roost_T1.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Tatari_evo\FireTatari\Saberheart_T4.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Tatari_evo\FireTatari\Searhog_T4.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Tatari_evo\FireTatari\Shrimpyro_T1.png" />
+    <Resource Include="Tatari_evo\FireTatari\silverseer_T3.png" />
+    <Resource Include="Tatari_evo\FireTatari\Sizzribb_T2.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Tatari_evo\FireTatari\Soughog_T1.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Tatari_evo\FireTatari\Sparkit_T1.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Tatari_evo\FireTatari\Sulfunk_t2.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Tatari_evo\FireTatari\taglow_T3.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Tatari_evo\FireTatari\Tindercub_T1.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Tatari_evo\FireTatari\Wacuckoo_T4.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Tatari_evo\GrassTatari\Beetleknight_T4.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Tatari_evo\GrassTatari\Blechllama_T4.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Tatari_evo\GrassTatari\Bonobean_T1.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Tatari_evo\GrassTatari\Budboo_T1.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Tatari_evo\GrassTatari\Cactobloom_T2.png" />
+    <Resource Include="Tatari_evo\GrassTatari\Cactobohdi_T4.png" />
+    <Resource Include="Tatari_evo\GrassTatari\Cactobud_T1.png" />
+    <Resource Include="Tatari_evo\GrassTatari\Cactoczar_T3.png" />
+    <Resource Include="Tatari_evo\GrassTatari\Capobeetle_T2.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Tatari_evo\GrassTatari\Chomperwraith_T4.png" />
+    <Resource Include="Tatari_evo\GrassTatari\Chronerva_T3.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Tatari_evo\GrassTatari\Donscarab_T3.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Tatari_evo\GrassTatari\Eostamira_T4.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Tatari_evo\GrassTatari\Frugagon_T3.png" />
+    <Resource Include="Tatari_evo\GrassTatari\Frugantuan_T4.png" />
+    <Resource Include="Tatari_evo\GrassTatari\Frugatoad_T2.png" />
+    <Resource Include="Tatari_evo\GrassTatari\Frugling_T1.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Tatari_evo\GrassTatari\Funglet_T1.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Tatari_evo\GrassTatari\Goonbug_T1.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Tatari_evo\GrassTatari\Grangutan_T3.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Tatari_evo\GrassTatari\Heliabloom_T4.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Tatari_evo\GrassTatari\Hoolet_T1.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Tatari_evo\GrassTatari\Hyphoria_T3.png" />
+    <Resource Include="Tatari_evo\GrassTatari\Hypnostrix_T4.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Tatari_evo\GrassTatari\Jarachnid_T2.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Tatari_evo\GrassTatari\Lollama_T1.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Tatari_evo\GrassTatari\Manteeny_T1.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Tatari_evo\GrassTatari\Orchitoria_T4.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Tatari_evo\GrassTatari\Pandagrand_T4.png" />
+    <Resource Include="Tatari_evo\GrassTatari\Pandaroot_T2.png" />
+    <Resource Include="Tatari_evo\GrassTatari\Pandaroo_T1.png" />
+    <Resource Include="Tatari_evo\GrassTatari\Pandarior_T3.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Tatari_evo\GrassTatari\Primakong_T4.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Tatari_evo\GrassTatari\Sackling_T1.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Tatari_evo\GrassTatari\Serrabloom_T3.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Tatari_evo\GrassTatari\Slobberlama_T2.png" />
+    <Resource Include="Tatari_evo\GrassTatari\Snapshade_T2.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Tatari_evo\GrassTatari\Solaflora_T3.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Tatari_evo\GrassTatari\Stalkerix_T2.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Tatari_evo\GrassTatari\Sunfleur_T2.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Tatari_evo\GrassTatari\Terracrawler_T3.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Tatari_evo\GrassTatari\Thornwisp_T3.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Tatari_evo\GrassTatari\Tikowl_T2.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Tatari_evo\GrassTatari\Titanape_T2.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Tatari_evo\GrassTatari\Trippet_T2.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Tatari_evo\GrassTatari\Weaverfang_T4.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Tatari_evo\LightTatari\Beavervolt_T3.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Tatari_evo\LightTatari\Blitzmane_T3.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Tatari_evo\LightTatari\Boitalion_T4.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Tatari_evo\LightTatari\Buzzbeak_T2.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Tatari_evo\LightTatari\Cavyzap_T1.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Tatari_evo\LightTatari\Cheeriet_T2.png" />
+    <Resource Include="Tatari_evo\LightTatari\Cheerling_T1.png" />
+    <Resource Include="Tatari_evo\LightTatari\Cheerspring_T3.png" />
+    <Resource Include="Tatari_evo\LightTatari\Cheersteila_T4.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Tatari_evo\LightTatari\Cosmoram_T4.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Tatari_evo\LightTatari\Dampere_T2.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Tatari_evo\LightTatari\Electroar_T2.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Tatari_evo\LightTatari\Fluffte_T1.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Tatari_evo\LightTatari\Galewether_T3.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Tatari_evo\LightTatari\Gigagnash_T4.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Tatari_evo\LightTatari\Glimmerwing_T3.png" />
+    <Resource Include="Tatari_evo\LightTatari\Glowfly_T1.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Tatari_evo\LightTatari\Hippiehog_T2.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Tatari_evo\LightTatari\Kittazap_T1.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Tatari_evo\LightTatari\Luminastra_T4.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Tatari_evo\LightTatari\Nekowatt_T2.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Tatari_evo\LightTatari\Nimbuzzy_T2.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Tatari_evo\LightTatari\Paddlezap_T4.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Tatari_evo\LightTatari\Phosflare_T2.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Tatari_evo\LightTatari\Sonarbat_T3.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Tatari_evo\LightTatari\Sparkdoe_T2.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Tatari_evo\LightTatari\Sparkreet_T1.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Tatari_evo\LightTatari\Stormlion_T4.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Tatari_evo\LightTatari\Surgehoof_T2.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Tatari_evo\LightTatari\Synthhog_T2.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Tatari_evo\LightTatari\Technocan_T4.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Tatari_evo\LightTatari\Thunderpaw_T4.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Tatari_evo\LightTatari\Toucanzam_T3.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Tatari_evo\LightTatari\Umbraveil_T4.png" />
+    <Resource Include="Tatari_evo\LightTatari\Voltazar_T3.png" />
+    <Resource Include="Tatari_evo\LightTatari\Voltfawn_T1.png" />
+    <Resource Include="Tatari_evo\LightTatari\Voltkit_T1.png" />
+    <Resource Include="Tatari_evo\LightTatari\Мoltling_T2.png" />
+    <Resource Include="Tatari_evo\LightTatari\Voltmare_T3.png" />
+    <Resource Include="Tatari_evo\LightTatari\Voltreaver_T4.png" />
+    <Resource Include="Tatari_evo\LightTatari\Voltverine_T3.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Tatari_evo\LightTatari\Wattail_T1.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Tatari_evo\LightTatari\Zapantler_T3.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Tatari_evo\LightTatari\Wheekroller_T3.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Tatari_evo\LightTatari\Zaplet_T1.png" />
+    <Resource Include="Tatari_evo\LightTatari\Zappur_T1.png" />
+    <Resource Include="Tatari_evo\LightTatari\Zapuni_T1.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Tatari_evo\RockTatari\Armavolve_T4.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Tatari_evo\RockTatari\Bastogard_T3.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Tatari_evo\RockTatari\Borelord_T3.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Tatari_evo\RockTatari\Clangnaga_T3.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Tatari_evo\RockTatari\Cobbledon_T2.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Tatari_evo\RockTatari\Cragolin_T2.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Tatari_evo\RockTatari\Cratzar_T4.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Tatari_evo\RockTatari\Crystalsnail_T4.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Tatari_evo\RockTatari\Dharmadder_T4.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Tatari_evo\RockTatari\Drilleroo_T1.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Tatari_evo\RockTatari\Genmapo_T4.png" />
+    <Resource Include="Tatari_evo\RockTatari\Gemsnail_T2.png" />
+    <Resource Include="Tatari_evo\RockTatari\Gibber_T1.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Tatari_evo\RockTatari\Gopher_T1.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Tatari_evo\RockTatari\Hierotyrus_T4.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Tatari_evo\RockTatari\Humbleetle_T2.png" />
+    <Resource Include="Tatari_evo\RockTatari\Humbug_T1.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Tatari_evo\RockTatari\Jewelsnail_T3.png" />
+    <Resource Include="Tatari_evo\RockTatari\Joeyo_T1.png" />
+    <Resource Include="Tatari_evo\RockTatari\Kaiseroo_T4.png" />
+    <Resource Include="Tatari_evo\RockTatari\Kangachamp_T3.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Tatari_evo\RockTatari\Lilypo_T3.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Tatari_evo\RockTatari\Lulupo_T2.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Tatari_evo\RockTatari\Meteorax_T4.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Tatari_evo\RockTatari\Momopo_T1.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Tatari_evo\RockTatari\Popafam_T4.png" />
+    <Resource Include="Tatari_evo\RockTatari\Popagrind_T3.png" />
+    <Resource Include="Tatari_evo\RockTatari\Popapouch_T2.png" />
+    <Resource Include="Tatari_evo\RockTatari\Popa_T1.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Tatari_evo\RockTatari\Punchimp_T1.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Tatari_evo\RockTatari\Rattlecoil_T2.png" />
+    <Resource Include="Tatari_evo\RockTatari\Ringtail_T1.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Tatari_evo\RockTatari\Rizzler_T2.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Tatari_evo\RockTatari\Rockfu_T2.png" />
+    <Resource Include="Tatari_evo\RockTatari\Rockong_T4.png" />
+    <Resource Include="Tatari_evo\RockTatari\Rockshell_T3.png" />
+    <Resource Include="Tatari_evo\RockTatari\Rockwu_T3.png" />
+    <Resource Include="Tatari_evo\RockTatari\Rockzilla_T3.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Tatari_evo\RockTatari\Rubblet_T1.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Tatari_evo\RockTatari\Shardsnail_T1.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Tatari_evo\RockTatari\Taptail_T1.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Tatari_evo\RockTatari\Terraton_T4.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Tatari_evo\RockTatari\Turtuff_T2.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Tatari_evo\RockTatari\Watchroo_T2.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Tatari_evo\RockTatari\Zenscarab_T3.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Tatari_evo\RockTatari\Zorrock_T3.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Tatari_evo\LightTatari\Voltling_T2.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Tatari_icon\albom_treker.png" />
+    <Resource Include="Tatari_icon\basa_tatapov.png" />
+    <Resource Include="Tatari_icon\Calculyator_procachki.png" />
+    <Resource Include="Tatari_icon\Map.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="logotip.png" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <Import Project="..\packages\Microsoft.Data.SqlClient.SNI.7.1.2\build\net462\Microsoft.Data.SqlClient.SNI.targets" Condition="Exists('..\packages\Microsoft.Data.SqlClient.SNI.7.1.2\build\net462\Microsoft.Data.SqlClient.SNI.targets')" />
+  <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
+    <PropertyGroup>
+      <ErrorText>Данный проект ссылается на пакеты NuGet, отсутствующие на этом компьютере. Используйте восстановление пакетов NuGet, чтобы скачать их.  Дополнительную информацию см. по адресу: http://go.microsoft.com/fwlink/?LinkID=322105. Отсутствует следующий файл: {0}.</ErrorText>
+    </PropertyGroup>
+    <Error Condition="!Exists('..\packages\Microsoft.Data.SqlClient.SNI.7.1.2\build\net462\Microsoft.Data.SqlClient.SNI.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\Microsoft.Data.SqlClient.SNI.7.1.2\build\net462\Microsoft.Data.SqlClient.SNI.targets'))" />
+    <Error Condition="!Exists('..\packages\System.ValueTuple.4.6.2\build\net471\System.ValueTuple.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\System.ValueTuple.4.6.2\build\net471\System.ValueTuple.targets'))" />
+  </Target>
+  <Import Project="..\packages\System.ValueTuple.4.6.2\build\net471\System.ValueTuple.targets" Condition="Exists('..\packages\System.ValueTuple.4.6.2\build\net471\System.ValueTuple.targets')" />
+</Project>
